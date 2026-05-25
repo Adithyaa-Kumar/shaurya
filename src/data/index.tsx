@@ -1,387 +1,367 @@
-import { 
-  Home,
-  Zap,
-  Cpu,
-  Image as ImageIcon,
-  Clock,
-  Users,
-  Award,
-  Mail,
-  Activity,
-  Calendar,
-  Shield,
-  Wrench,
-  Wind,
-  Compass,
-  Settings2,
-  Hammer,
-  BarChart3,
-  ShieldAlert,
-} from "lucide-react";
+// ─── SHAURYA RACING — Master Data ────────────────────────────────────────────
 
-// ==================== NAVIGATION ====================
-export interface NavItem {
-  label: string;
-  icon: any;
-  href: string;
-}
-
-export const NAV_ITEMS: NavItem[] = [
-  { label: "Home", icon: Home, href: "#hero" },
-  { label: "Machine", icon: Zap, href: "#machine" },
-  { label: "Engineering", icon: Cpu, href: "#divisions" },
-  { label: "Gallery", icon: ImageIcon, href: "#gallery" },
-  { label: "Timeline", icon: Clock, href: "#timeline" },
-  { label: "Sponsors", icon: Award, href: "#sponsors" },
-  { label: "Recruitment", icon: Users, href: "#recruitment" },
-  { label: "Contact", icon: Mail, href: "#contact" },
+export const TEAM_STATS = [
+  { label: "Founded", value: "2018", unit: "" },
+  { label: "Members", value: "120", unit: "+" },
+  { label: "Machines Built", value: "6", unit: "" },
+  { label: "Competitions", value: "14", unit: "" },
+  { label: "Awards", value: "38", unit: "+" },
 ];
 
-// ==================== STATS ====================
-export interface StatItem {
-  label: string;
-  value: number;
-  suffix: string;
-  description: string;
-  icon: any;
-}
-
-export const STATS_DATA: StatItem[] = [
-  {
-    label: "YEARS ACTIVE",
-    value: 9,
-    suffix: "+",
-    description: "Years of engineering evolution & track legacy",
-    icon: Calendar,
-  },
-  {
-    label: "CARS BUILT",
-    value: 7,
-    suffix: "",
-    description: "High-performance machines created from scratch",
-    icon: Wrench,
-  },
-  {
-    label: "COMPETITIONS",
-    value: 18,
-    suffix: "+",
-    description: "National & international races, engineering audits",
-    icon: Activity,
-  },
-  {
-    label: "TEAM MEMBERS",
-    value: 80,
-    suffix: "+",
-    description: "Active multi-disciplinary engineers & designers",
-    icon: Users,
-  },
-  {
-    label: "SPONSOR PORTFOLIO",
-    value: 40,
-    suffix: "+",
-    description: "Supported by global industry leaders & partners",
-    icon: Shield,
-  },
-  {
-    label: "DESIGN ACCOLADES",
-    value: 12,
-    suffix: "+",
-    description: "International competition awards & certifications",
-    icon: Award,
-  },
-];
-
-// ==================== DIVISIONS ====================
-export interface Division {
-  id: string;
-  name: string;
-  icon: any;
-  shortDesc: string;
-  longDesc: string;
-  cadParameters: string[];
-  performanceGoals: string[];
-}
-
-export const DIVISIONS_DATA: Division[] = [
+export const DEPARTMENTS = [
   {
     id: "aero",
+    code: "01",
     name: "Aerodynamics",
-    icon: Wind,
-    shortDesc: "Wind tunnel optimized carbon aerodynamic systems generating ground effect.",
-    longDesc: "Responsible for designing, simulating, and validating the vehicle's aerodynamic components. Using computational fluid dynamics (CFD) and scale wind tunnel testing, the subsystem develops the front wing, multi-element rear wing, sidepods, and undertray diffuser to maximize cornering grip.",
-    cadParameters: ["Drag Coefficient: 0.38 Cd", "Peak Downforce: 2000 N @ 100 km/h", "Material: Toray Prepreg Carbon Fiber"],
-    performanceGoals: ["Increase downforce-to-drag ratio by 12%", "Optimize active DRS drag reduction to 40%"],
-  },
-  {
-    id: "suspension",
-    name: "Suspension & Steering",
-    icon: Compass,
-    shortDesc: "Kinematics design and topological optimization of control uprights.",
-    longDesc: "Engineers the suspension kinematics, uprights, control arms, and steering column. Implements double-wishbone pushrod suspension topologies. Utilizes advanced metal alloys and custom topology optimization to maximize strength while cutting unsprung mass.",
-    cadParameters: ["Dampers: Öhlins TTX25", "Upright Material: Al 7075-T6", "Kinematics Profile: Double-Wishbone Pushrod"],
-    performanceGoals: ["Reduce total unsprung assembly mass by 15%", "Achieve ideal tire contact patch stiffness"],
+    shortName: "AERO",
+    icon: "◈",
+    tagline: "Downforce. Precision. Velocity.",
+    description:
+      "Our aerodynamics division engineers every surface of SR-26 for maximum performance. From the front wing cascade to the rear diffuser, each component is CFD-validated and wind-tunnel tested to extract peak downforce at minimal drag.",
+    lead: "Aryan Mehta",
+    members: 14,
+    tools: ["ANSYS Fluent", "SolidWorks", "MATLAB", "OpenFOAM"],
+    carWork: "Front wing assembly, rear diffuser, sidepod undercuts, barge boards, floor aero geometry",
+    workspace: "Aerodynamics Lab — Block D, VIT Chennai",
+    specs: [
+      { label: "Peak Downforce", value: "420 N" },
+      { label: "Drag Coefficient", value: "0.82 Cd" },
+      { label: "CFD Iterations", value: "2,400+" },
+      { label: "L/D Ratio", value: "3.2 : 1" },
+    ],
   },
   {
     id: "powertrain",
+    code: "02",
     name: "Powertrain",
-    icon: Zap,
-    shortDesc: "High-voltage tractive energy and modular transmission gearboxes.",
-    longDesc: "Designs the custom 600V accumulator container, thermal cooling layout, and mechanical gearboxes. Engineers planetary wheel-hub gearboxes to translate motor RPM into high traction wheel torque, optimizing efficiency.",
-    cadParameters: ["Peak Voltage: 600 V", "Battery Chemistry: Li-ion NMC", "Gearbox Ratio: 4.5:1 Planetary Hub"],
-    performanceGoals: ["Thermal cooling operating range < 55°C", "Transmission efficiency of 97.5%"],
+    shortName: "PWR",
+    icon: "⚡",
+    tagline: "640V. 175HP. Pure Electric Torque.",
+    description:
+      "Responsible for the complete electrical drivetrain — from high-voltage accumulator architecture to motor controllers. SR-26 uses dual PMSM motors delivering 175hp combined, with regenerative braking and launch control integrated into the ECU.",
+    lead: "Priya Nair",
+    members: 18,
+    tools: ["MATLAB Simulink", "CANalyzer", "Python", "KiCad"],
+    carWork: "Accumulator pack, inverters, motor controllers, TSAL, HVD integration, cooling loops",
+    workspace: "HV Electronics Lab — Block C, VIT Chennai",
+    specs: [
+      { label: "Peak Power", value: "175 HP" },
+      { label: "Accumulator", value: "600 V / 6.2 kWh" },
+      { label: "0-100 km/h", value: "2.9 s" },
+      { label: "Motor Type", value: "Dual PMSM" },
+    ],
+  },
+  {
+    id: "chassis",
+    code: "03",
+    name: "Chassis & Structures",
+    shortName: "CHS",
+    icon: "◉",
+    tagline: "Carbon. Strength. Precision Engineering.",
+    description:
+      "The structural backbone of every Shaurya machine. We design and fabricate carbon-fiber monocoque chassis using FEA-optimized honeycomb core sandwiches. Every joint, bulkhead, and impact attenuator is engineered to FSAE regulations and crash safety standards.",
+    lead: "Rohit Sharma",
+    members: 12,
+    tools: ["ANSYS Static", "SolidWorks FEA", "Catia V5", "Altair HyperMesh"],
+    carWork: "Monocoque chassis, roll hoop, impact attenuator, firewall, floor panel, body panels",
+    workspace: "Composites Lab — Manufacturing Block, VIT Chennai",
+    specs: [
+      { label: "Chassis Weight", value: "24.5 kg" },
+      { label: "Torsional Rigidity", value: "2,450 Nm/deg" },
+      { label: "Material", value: "Prepreg CF / Nomex" },
+      { label: "Manufacturing", value: "Autoclave Cured" },
+    ],
+  },
+  {
+    id: "suspension",
+    code: "04",
+    name: "Suspension & Dynamics",
+    shortName: "SUS",
+    icon: "⊕",
+    tagline: "Balance. Response. Control.",
+    description:
+      "Our suspension team engineers the full vehicle dynamics envelope. Push-rod double-wishbone geometry front and rear, with Öhlins damper tuning, optimized ackermann steering, and a 7-DOF vehicle dynamics model used for setup optimization at every event.",
+    lead: "Kavitha Rajan",
+    members: 11,
+    tools: ["OptimumK", "MATLAB", "Adams Car", "Lotus Suspension"],
+    carWork: "Wishbone arms, uprights, anti-roll bars, dampers, steering rack, wheel hubs",
+    workspace: "Vehicle Dynamics Bay — Block B, VIT Chennai",
+    specs: [
+      { label: "Suspension Type", value: "Push-rod DWB" },
+      { label: "Ride Frequency", value: "3.2 Hz (F) / 3.8 Hz (R)" },
+      { label: "Steering Ratio", value: "4.2 : 1" },
+      { label: "Track Width", value: "1,220 mm" },
+    ],
   },
   {
     id: "electronics",
-    name: "Electronics",
-    icon: Cpu,
-    shortDesc: "Custom printed ECUs, high-speed telemetry, and battery BMS systems.",
-    longDesc: "The nervous system of the racecar. Designs custom multi-layer PCBs for the Engine Control Unit (ECU), Battery Management System (BMS), wireless telemetry, and steering wheel dashboard displays. Connects all modules via a robust CAN-bus network.",
-    cadParameters: ["Data Bus: High-Speed CAN 1 Mbps", "Telemetry Frequency: 433 MHz LoRa", "MCU: ARM Cortex-M7 Dual-Core"],
-    performanceGoals: ["Achieve zero-latency sensor telemetry logs", "Deploy redundant fail-safe isolation circuits"],
-  },
-  {
-    id: "dynamics",
-    name: "Vehicle Dynamics",
-    icon: Settings2,
-    shortDesc: "Torque vectoring controller, tires modeling, and lap simulations.",
-    longDesc: "Focuses on mathematical modeling of the car behavior. Designs real-time torque vectoring controllers, traction control algorithms, and performs lap-time simulation (LTS). Translates track data logs into suspension calibration setups.",
-    cadParameters: ["Controller: Torque Vectoring Active", "Tire Model: Pacejka Magic Formula", "Frequency: 100 Hz Loop Speed"],
-    performanceGoals: ["Increase corner exit speed by 8%", "Tune traction control slip ratio to 12%"],
+    code: "05",
+    name: "Electronics & Controls",
+    shortName: "ECU",
+    icon: "⌬",
+    tagline: "Intelligence. Real-time. Precision.",
+    description:
+      "The nervous system of SR-26. Our electronics team builds the full CAN bus architecture, custom ECU firmware, driver displays, DRS actuation, traction control, and telemetry uplink system. Real-time data at 1000Hz is streamed to the pitwall during events.",
+    lead: "Dhruv Patel",
+    members: 16,
+    tools: ["C / Embedded C", "ROS2", "LabVIEW", "KiCad", "CANalyzer"],
+    carWork: "ECU, BMS, APPS sensors, BSPD, brake encoder, DRS servo, data logger, display",
+    workspace: "Embedded Systems Lab — Block A, VIT Chennai",
+    specs: [
+      { label: "Telemetry Rate", value: "1,000 Hz" },
+      { label: "CAN Nodes", value: "128" },
+      { label: "Data Channels", value: "64+" },
+      { label: "Response Latency", value: "< 2 ms" },
+    ],
   },
   {
     id: "manufacturing",
+    code: "06",
     name: "Manufacturing",
-    icon: Hammer,
-    shortDesc: "Precision machining, monocoque carbon fiber layups, and welding.",
-    longDesc: "Bridges the gap between engineering CAD and physical reality. Executes autoclave carbon fiber curing, five-axis CNC machining, structural steel chassis welding jigs, and titanium 3D printing of suspension nodes.",
-    cadParameters: ["CNC Tolerance: ±0.01 mm", "Cure Cycles: Autoclave 120°C @ 6 Bar", "Process: Prepreg Vacuum Bagging"],
-    performanceGoals: ["Optimize carbon fiber fiber-volume ratio to 62%", "Reduce physical lead-time by 20%"],
+    shortName: "MFG",
+    icon: "◧",
+    tagline: "From CAD to Carbon. Zero Compromise.",
+    description:
+      "The team that turns engineering drawings into physical reality. We operate CNC mills, lathes, waterjet cutters, and autoclave systems. Carbon fiber layup, welding, and surface finishing are executed to aerospace tolerances.",
+    lead: "Sanjana Krishnan",
+    members: 10,
+    tools: ["Fusion 360 CAM", "HSMWorks", "MasterCAM", "GD&T"],
+    carWork: "CNC machined uprights, welded steel subframes, carbon layup, autoclave curing",
+    workspace: "CNC & Fabrication Workshop — Manufacturing Block, VIT Chennai",
+    specs: [
+      { label: "CNC Tolerance", value: "±0.05 mm" },
+      { label: "Materials", value: "Carbon, Al-7075, Ti" },
+      { label: "Lead Time SR-26", value: "9 months" },
+      { label: "Total Parts", value: "1,800+" },
+    ],
   },
   {
     id: "strategy",
-    name: "Strategy & Analytics",
-    icon: BarChart3,
-    shortDesc: "Lap simulation analysis, pitstop logs, and rulebook audits.",
-    longDesc: "Decides race schedules, runs monte-carlo simulation algorithms, monitors tire degradation indicators, and ensures absolute compliance with strict Formula Student rulebooks.",
-    cadParameters: ["Simulation Type: Monte-Carlo Laptime", "Compliancy Check: FSAE Rulebook audit", "Analytics Engine: Python / Pandas"],
-    performanceGoals: ["Flawless design audit scoring at competitions", "Dynamic pitstop tire calibration strategy"],
-  },
-  {
-    id: "driver",
-    name: "Driver Interface",
-    icon: ShieldAlert,
-    shortDesc: "Ergonomics, custom carbon steering wheel, and crash safety.",
-    longDesc: "Maximizes pilot efficiency and safety. Designs custom carbon fiber bucket seats molded directly to driver anatomy, adjustable racing pedal assemblies, and a carbon fiber cockpit layout.",
-    cadParameters: ["Steering Weight: 850 grams", "Seat Layup: Kevlar-Carbon hybrid", "Harness: FIA Approved 6-point"],
-    performanceGoals: ["Driver ingress/egress evacuation time < 3s", "Ensure ideal ergonomic pedal angle adjustability"],
+    code: "07",
+    name: "Strategy & Simulation",
+    shortName: "STR",
+    icon: "◈",
+    tagline: "Data-Driven. Event-Ready. Race-Winning.",
+    description:
+      "Race strategy, event preparation, and simulation. We run lapsim models, endurance fuel strategies, driver coaching sessions, and cost report optimization. Our simulation team de-risks setup decisions before ever turning a wheel.",
+    lead: "Vikram Rao",
+    members: 8,
+    tools: ["Python", "MATLAB", "OptimumLap", "Excel VBA"],
+    carWork: "Lap simulation, driver training, event logistics, scoring optimization",
+    workspace: "Strategy Room — Block A, VIT Chennai",
+    specs: [
+      { label: "Sim Accuracy", value: "< 0.8% vs Real" },
+      { label: "Events/Year", value: "4-6" },
+      { label: "Lapsim Points", value: "1,200+" },
+      { label: "Driver Sessions", value: "60+ hrs/year" },
+    ],
   },
 ];
 
-// ==================== TIMELINE ====================
-export interface TimelineEvent {
-  year: string;
-  title: string;
-  tag: string;
-  icon: any;
-  desc: string;
-  achievements: string[];
-  specs: { label: string; value: string }[];
-  side: "left" | "right";
-}
-
-export const TIMELINE_DATA: TimelineEvent[] = [
+export const MACHINES = [
   {
-    year: "2017",
-    title: "THE GENESIS",
-    tag: "Chassis Foundation",
-    icon: Shield,
-    desc: "Inception of Shaurya Racing at VIT Chennai. A highly passionate group of student engineers integrates to design their first steel spaceframe combustion racecar.",
-    achievements: [
-      "Secured Top 10 in Design Audits",
-      "Successfully fabricated spaceframe chassis v1.0",
+    id: "sr26",
+    codename: "SR-26 AGNIRATH",
+    year: "2026",
+    status: "ACTIVE",
+    tagline: "Ground Effect. Pure Electric. Maximum Attack.",
+    image: "/cars/sr26.png", // replace with actual image path
+    specs: {
+      chassis: "Carbon Fiber Monocoque",
+      weight: "185 kg",
+      power: "175 HP",
+      acceleration: "2.9s 0-100",
+      topSpeed: "120 km/h",
+      downforce: "420 N",
+      suspension: "Push-rod DWB",
+      drivetrain: "Dual PMSM AWD",
+      battery: "600V / 6.2 kWh",
+      tires: "Hoosier R25B 20/7.5-13",
+    },
+    techSpecs: [
+      { label: "Material", value: "Prepreg Carbon Fiber / Nomex" },
+      { label: "Torsional Rigidity", value: "2450 Nm/degree" },
+      { label: "Chassis Weight", value: "24.5 kg" },
+      { label: "Crash Impact Structure", value: "Topological Honeycomb" },
+      { label: "Manufacturing", value: "Autoclave Cured" },
+      { label: "Peak Motor RPM", value: "14,000 RPM" },
+      { label: "Regen Braking", value: "0.6G" },
+      { label: "Wheelbase", value: "1,540 mm" },
     ],
-    specs: [
-      { label: "ENGINE", value: "KTM 390 Duke" },
-      { label: "CHASSIS", value: "Steel Spaceframe" },
-      { label: "MASS", value: "225 kg" }
+    telemetry: {
+      cooling: "NOMINAL",
+      brakeTemp: "482°C",
+      tirePSI: "FL: 13.4 / FR: 13.4",
+      systemLatency: "3.1ms",
+    },
+  },
+  {
+    id: "sr25",
+    codename: "SR-25 VAJRA",
+    year: "2025",
+    status: "RETIRED",
+    tagline: "First Electric. Breakthrough Season.",
+    image: "/cars/sr25.png",
+    specs: {
+      chassis: "Carbon Fiber Monocoque",
+      weight: "192 kg",
+      power: "142 HP",
+      acceleration: "3.4s 0-100",
+      topSpeed: "110 km/h",
+      downforce: "320 N",
+      suspension: "Push-rod DWB",
+      drivetrain: "Single PMSM RWD",
+      battery: "540V / 5.6 kWh",
+      tires: "Hoosier R25B 20/7.5-13",
+    },
+    techSpecs: [
+      { label: "Material", value: "Prepreg Carbon Fiber" },
+      { label: "Torsional Rigidity", value: "2100 Nm/degree" },
+      { label: "Chassis Weight", value: "27.2 kg" },
+      { label: "Crash Impact Structure", value: "Aluminum Honeycomb" },
+      { label: "Manufacturing", value: "Autoclave Cured" },
+      { label: "Peak Motor RPM", value: "12,000 RPM" },
+      { label: "Regen Braking", value: "0.4G" },
+      { label: "Wheelbase", value: "1,560 mm" },
     ],
-    side: "left",
+    telemetry: {
+      cooling: "ARCHIVED",
+      brakeTemp: "—",
+      tirePSI: "—",
+      systemLatency: "—",
+    },
+  },
+  {
+    id: "sr24",
+    codename: "SR-24 TEJAS",
+    year: "2024",
+    status: "RETIRED",
+    tagline: "Combustion Legacy. Championship Contender.",
+    image: "/cars/sr24.png",
+    specs: {
+      chassis: "Steel Space Frame",
+      weight: "220 kg",
+      power: "85 HP",
+      acceleration: "3.9s 0-100",
+      topSpeed: "105 km/h",
+      downforce: "180 N",
+      suspension: "Push-rod DWB",
+      drivetrain: "KTM 690 Single",
+      battery: "12V Aux",
+      tires: "Hoosier R25B 20/7.5-13",
+    },
+    techSpecs: [
+      { label: "Material", value: "AISI 4130 Chrome-Moly" },
+      { label: "Torsional Rigidity", value: "1800 Nm/degree" },
+      { label: "Chassis Weight", value: "32 kg" },
+      { label: "Crash Impact Structure", value: "Steel Attenuator" },
+      { label: "Manufacturing", value: "TIG Welded" },
+      { label: "Engine", value: "KTM 690cc Single" },
+      { label: "Gearbox", value: "6-Speed Sequential" },
+      { label: "Wheelbase", value: "1,580 mm" },
+    ],
+    telemetry: {
+      cooling: "ARCHIVED",
+      brakeTemp: "—",
+      tirePSI: "—",
+      systemLatency: "—",
+    },
+  },
+];
+
+export const TIMELINE = [
+  {
+    year: "2018",
+    title: "Team Founded",
+    type: "milestone",
+    description: "Shaurya Racing established at VIT Chennai with 12 founding members and a vision to compete at global FSAE.",
+    award: null,
   },
   {
     year: "2019",
-    title: "ELECTRIC EVOLUTION",
-    tag: "Tractive Battery transition",
-    icon: Zap,
-    desc: "Pioneering the future of clean motorsport. The team makes a bold, forward-thinking transition from combustion to high-voltage electric powertrain cells.",
-    achievements: [
-      "First fully functional electric powertrain prototype",
-      "Custom Li-ion battery pack engineered",
-    ],
-    specs: [
-      { label: "BATTERY", value: "300V Li-Ion" },
-      { label: "MOTOR", value: "Single Emrax 188" },
-      { label: "MASS", value: "210 kg" }
-    ],
-    side: "right",
+    title: "First Prototype Build",
+    type: "engineering",
+    description: "SR-19 space frame prototype completed. First dynamic event participation at Formula Bharat.",
+    award: "Best Rookie Team",
   },
   {
-    year: "2020",
-    title: "INNOVATION SPRINT",
-    tag: "Powertrain Refinement",
-    icon: Cpu,
-    desc: "Ambitious engineering sprint focused on optimizing electrical systems and improving computational power for real-time telemetry. Global pandemic accelerated switch to virtual simulation tools.",
-    achievements: [
-      "Completed multi-physics CFD simulations",
-      "Deployed advanced telemetry dashboard v2.0",
-    ],
-    specs: [
-      { label: "BATTERY", value: "400V Li-Ion" },
-      { label: "POWER", value: "120 kW Peak" },
-      { label: "MASS", value: "195 kg" }
-    ],
-    side: "left",
+    year: "2021",
+    title: "SR-21 Carbon Debut",
+    type: "engineering",
+    description: "Transition to carbon fiber monocoque. First aero package integrated. 3rd place acceleration.",
+    award: "3rd — Acceleration",
   },
   {
     year: "2022",
-    title: "COMPETITION DEBUT",
-    tag: "FSAE Circuit Entry",
-    icon: Award,
-    desc: "Competed in Formula Student competitions across India and Europe. Validated years of research through rigorous dynamic testing and design judging. Placed top 15 in acceleration, skidpad, and endurance events.",
-    achievements: [
-      "Competed in FSUK and FSI championships",
-      "Won Best Presentation award at FSI 2022",
-    ],
-    specs: [
-      { label: "BATTERY", value: "500V Li-Ion NMC" },
-      { label: "POWER", value: "180 kW Peak" },
-      { label: "MASS", value: "175 kg" }
-    ],
-    side: "right",
+    title: "Formula Bharat Podium",
+    type: "competition",
+    description: "SR-22 achieves first overall podium at Formula Bharat. Aerodynamics award for best downforce package.",
+    award: "2nd Overall + Best Aero",
+  },
+  {
+    year: "2023",
+    title: "FS East Debut",
+    type: "competition",
+    description: "First international competition at Formula Student East, Austria. Top 20 overall finish against 80+ teams.",
+    award: "Top 20 — FS East",
+  },
+  {
+    year: "2024",
+    title: "Electric Transition",
+    type: "engineering",
+    description: "SR-24 Tejas — final combustion car. Parallel development of first EV platform begins.",
+    award: "Best Engineering Design",
+  },
+  {
+    year: "2025",
+    title: "EV Era Begins",
+    type: "milestone",
+    description: "SR-25 Vajra — first electric car unveiled. Formula Bharat Class win in EV category.",
+    award: "1st — EV Class, FB 2025",
+  },
+  {
+    year: "2026",
+    title: "SR-26 Agnirath",
+    type: "engineering",
+    description: "Dual-motor AWD, ground effect aero, 2.9s 0-100. Built for world championship assault.",
+    award: "In Progress",
   },
 ];
 
-// ==================== SPONSORS ====================
-export interface Partner {
-  name: string;
-  role: string;
-}
-
-export const PARTNERS_DATA: Partner[] = [
-  { name: "ANSYS", role: "Aerodynamic Simulation" },
-  { name: "SOLIDWORKS", role: "3D CAD Modelling" },
-  { name: "ALTIUM", role: "Electronic PCB Design" },
-  { name: "IPG AUTOMOTIVE", role: "Vehicle Dynamics Sim" },
-  { name: "ÖHLINS RACING", role: "Active Dampers" },
-  { name: "BREMBO", role: "Precision Braking" },
-  { name: "HOOSIER TIRES", role: "Racing Compound" },
-  { name: "MOTUL", role: "High-Temp Lubricants" },
-  { name: "VIT CHENNAI", role: "Academic Patron" },
+export const SPONSORS = [
+  { name: "SolidWorks", tier: "title" },
+  { name: "ANSYS", tier: "title" },
+  { name: "Öhlins", tier: "gold" },
+  { name: "Hoosier Racing", tier: "gold" },
+  { name: "VIT Chennai", tier: "gold" },
+  { name: "Bosch Motorsport", tier: "silver" },
+  { name: "National Instruments", tier: "silver" },
+  { name: "Hexagon AB", tier: "silver" },
+  { name: "Mahindra Racing", tier: "partner" },
+  { name: "Moog", tier: "partner" },
+  { name: "SKF Bearings", tier: "partner" },
+  { name: "3M", tier: "partner" },
 ];
 
-// ==================== GALLERY ====================
+export const NAV_ITEMS = [
+  { label: "Home", href: "#hero" },
+  { label: "Dashboard", href: "#dashboard" },
+  { label: "Departments", href: "#departments" },
+  { label: "Machines", href: "#machines" },
+  { label: "Timeline", href: "#timeline" },
+  { label: "Gallery", href: "#gallery" },
+  { label: "Contact", href: "#contact" },
+];
 export interface GalleryItem {
   id: number;
   title: string;
-  category: string;
-  url: string;
-  shutterSpeed?: string;
-  aperture?: string;
-  iso?: string;
+  image: string;
 }
 
 export const GALLERY_DATA: GalleryItem[] = [
   {
     id: 1,
-    title: "CARBON FIBER MONOCOQUE MOLDING",
-    category: "Composite Layup",
-    url: "https://images.unsplash.com/photo-1508962914676-134849a727f0?q=80&w=800&auto=format&fit=crop",
-    shutterSpeed: "1/250s",
-    aperture: "f/2.8",
-    iso: "400",
-  },
-  {
-    id: 2,
-    title: "SUSPENSION TOPOLOGY EVALUATION",
-    category: "Engineering Analysis",
-    url: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=800&auto=format&fit=crop",
-    shutterSpeed: "1/500s",
-    aperture: "f/4.0",
-    iso: "200",
-  },
-  {
-    id: 3,
-    title: "AERODYNAMIC TRACK SIMULATION",
-    category: "Track Dynamics",
-    url: "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?q=80&w=800&auto=format&fit=crop",
-    shutterSpeed: "1/1000s",
-    aperture: "f/5.6",
-    iso: "100",
-  },
-  {
-    id: 4,
-    title: "PRECISION STEEL JIG WELDING",
-    category: "Chassis Fabrication",
-    url: "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?q=80&w=800&auto=format&fit=crop",
-    shutterSpeed: "1/160s",
-    aperture: "f/3.5",
-    iso: "320",
-  },
-  {
-    id: 5,
-    title: "BATTERY ASSEMBLY INTEGRATION",
-    category: "Electrical Systems",
-    url: "https://images.unsplash.com/photo-1532619927591-a01ad1359aab?q=80&w=800&auto=format&fit=crop",
-    shutterSpeed: "1/320s",
-    aperture: "f/2.8",
-    iso: "500",
-  },
-  {
-    id: 6,
-    title: "TIRE COMPOUND TESTING",
-    category: "Performance Analysis",
-    url: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=800&auto=format&fit=crop",
-    shutterSpeed: "1/640s",
-    aperture: "f/4.0",
-    iso: "200",
+    title: "Car",
+    image: "/car.jpg",
   },
 ];
-
-// ==================== RECRUITMENT ====================
-export interface RecruitmentDomain {
-  name: string;
-  subsystem: string;
-  icon: any;
-  skills: string[];
-}
-
-export const RECRUITMENT_DOMAINS: RecruitmentDomain[] = [
-  {
-    name: "AERO & COMPOSITES",
-    subsystem: "CFD & CAD Division",
-    icon: Wind,
-    skills: ["SolidWorks CAD", "ANSYS Fluent CFD", "Composite layup design", "Structural testing"],
-  },
-  {
-    name: "TRACTIVE SYSTEMS",
-    subsystem: "Powertrain & Energy",
-    icon: Zap,
-    skills: ["High-Voltage Accumulator", "Altium Circuit Design", "C++ Embedded firmware", "Thermal cooling models"],
-  },
-  {
-    name: "VEHICLE DYNAMICS",
-    subsystem: "Suspension & Steering",
-    icon: Cpu,
-    skills: ["Suspension kinematics", "Topological optimization", "Öhlins TTX dampening", "MATLAB & Simulink"],
-  },
-];
-
-// ==================== EXPORT ALL DATA ====================
-export default {
-  NAV_ITEMS,
-  STATS_DATA,
-  DIVISIONS_DATA,
-  TIMELINE_DATA,
-  PARTNERS_DATA,
-  GALLERY_DATA,
-  RECRUITMENT_DOMAINS,
-};
